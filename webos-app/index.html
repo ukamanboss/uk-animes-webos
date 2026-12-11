@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>UK ANIMES</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="weatherCanvas"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-red">UK</span><span class="brand-white">ANIMES</span>
+      <span class="tv-badge">TV</span>
+    </div>
+    <nav class="nav-row" id="topNav">
+      <button class="nav-btn focusable active" data-action="tab" data-tab="home">Home</button>
+      <button class="nav-btn focusable" data-action="tab" data-tab="search">Search</button>
+      <button class="nav-btn focusable" data-action="tab" data-tab="watchlist">Watchlist</button>
+      <button class="nav-btn focusable" data-action="weather" id="weatherBtn">Weather: Off</button>
+      <button class="nav-btn focusable" data-action="tab" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="mainView" class="main-view">
+    <div class="loader">Loading UK ANIMES...</div>
+  </main>
+
+  <!-- Detail Modal Overlay -->
+  <section id="detailModal" class="modal hidden">
+    <div class="detail-shell" id="detailContent"></div>
+  </section>
+
+  <!-- Fullscreen TV Player Overlay -->
+  <section id="playerModal" class="player-modal hidden">
+    <video id="tvVideo" autoplay playsinline></video>
+    <div id="playerHud" class="player-hud">
+      <div class="hud-top">
+        <button class="hud-btn focusable" data-action="close-player">Back</button>
+        <div id="playerTitle" class="player-title">Now Playing</div>
+      </div>
+      <div class="hud-bottom">
+        <div class="progress-wrap">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+        <div class="hud-controls">
+          <button class="hud-btn focusable" data-action="seek" data-sec="-10">-10s</button>
+          <button class="hud-btn primary focusable" data-action="toggle-play" id="playPauseBtn">Pause</button>
+          <button class="hud-btn focusable" data-action="seek" data-sec="10">+10s</button>
+          <button class="hud-btn focusable" data-action="seek" data-sec="85">+85s Skip</button>
+          <button class="hud-btn focusable" data-action="next-ep" id="nextEpBtn">Next Ep</button>
+          <span id="timeLabel" class="time-label">00:00 / 00:00</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+</body>
+</html>

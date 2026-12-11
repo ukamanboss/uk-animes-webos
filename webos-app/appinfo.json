@@ -1,0 +1,15 @@
+{
+  "id": "com.ukanimes.webos",
+  "version": "1.0.0",
+  "vendor": "UK AMAN BOSS",
+  "type": "web",
+  "main": "index.html",
+  "title": "UK ANIMES",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#000000",
+  "iconColor": "#000000",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true
+}
